@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Карта мира — TERRANOVA</title>
+<meta name="description" content="Девять экологических историй на интерактивной карте со спутниковыми снимками NASA и возможными решениями.">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="preload" href="assets/Onest.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="journal.css">
+<link rel="stylesheet" href="map.css"><script src="map.js" defer></script>
+<script src="app.js" defer></script>
+<script src="journal.js" defer></script>
+</head>
+<body class="inside">
+<a href="#main" class="skip">К содержанию</a>
+<header><div class="wrap top">
+<a class="logo" href="index.html" aria-label="Terranova — Главная"><img src="assets/logo.svg" alt="">TERRANOVA</a>
+<button id="menu" aria-expanded="false" aria-label="Меню" aria-controls="nav"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+<nav id="nav" aria-label="Разделы"><a href="ecology.html" >Экология</a><a href="problems.html" >Проблемы</a><a href="animals.html" >Животные</a><a href="solutions.html" >Решения</a><a href="mars.html" >Марс</a><a href="map.html" aria-current="page">Карта мира</a><a href="about.html" >О нас</a></nav>
+</div></header>
+<main id="main"><div class="atlas wrap">
+    <div class="map-intro">
+      <div><h1>Карта мира</h1><p>Выбери точку и узнай, как меняется природа.</p></div>
+      <div class="filters" role="group" aria-label="Фильтр по теме">
+        <button data-filter="all" aria-pressed="true">Все темы</button>
+        <button class="water" data-filter="water" aria-pressed="false"><i></i>Вода</button><button class="climate" data-filter="climate" aria-pressed="false"><i></i>Климат</button><button class="wild" data-filter="wild" aria-pressed="false"><i></i>Экосистемы</button><button class="city" data-filter="city" aria-pressed="false"><i></i>Города</button>
+      </div>
+    </div>
+    <div class="map-layout">
+      <div class="ocean" role="group" aria-label="Карта экологических изменений. Для перемещения увеличенной карты используй стрелки." tabindex="0">
+        <div class="sheet">
+          <img src="assets/atlas/grid.svg" class="graticule" alt="" draggable="false">
+          <img class="relief" src="assets/terrain.webp" alt="Карта мира в проекции Робинсона" draggable="false">
+          <div class="ocean-name" style="left:12%;top:57%">Тихий<br>океан</div>
+          <div class="ocean-name" style="left:41%;top:44%">Атлантический<br>океан</div>
+          <div class="ocean-name" style="left:69%;top:69%">Индийский<br>океан</div>
+          <button class="spot water" style="left:64.492%;top:25.515%" data-place="aral" aria-label="Аральское море — Вода" aria-pressed="true" aria-controls="place-description">
+        <span class="mark"></span><span aria-hidden="true" class="placename">Аральское море</span></button><button class="spot water" style="left:73.89%;top:39.585%" data-place="padma-river" aria-label="Река Падма — Вода" aria-pressed="false" aria-controls="place-description">
+        <span class="mark"></span><span aria-hidden="true" class="placename">Река Падма</span></button><button class="spot city" style="left:81.53%;top:34.511%" data-place="shanghai" aria-label="Шанхай — Города" aria-pressed="false" aria-controls="place-description">
+        <span class="mark"></span><span aria-hidden="true" class="placename">Шанхай</span></button><button class="spot climate" style="left:86.875%;top:78.159%" data-place="australia_ndvi" aria-label="Долина Муррея — Климат" aria-pressed="false" aria-controls="place-description">
+        <span class="mark"></span><span aria-hidden="true" class="placename">Долина Муррея</span></button><button class="spot wild" style="left:54.087%;top:67.204%" data-place="etosha" aria-label="Парк Этоша — Экосистемы" aria-pressed="false" aria-controls="place-description">
+        <span class="mark"></span><span aria-hidden="true" class="placename">Парк Этоша</span></button><button class="spot wild" style="left:33.118%;top:61.758%" data-place="amazon" aria-label="Леса Рондонии — Экосистемы" aria-pressed="false" aria-controls="place-description">
+        <span class="mark"></span><span aria-hidden="true" class="placename">Леса Рондонии</span></button><button class="spot city" style="left:28.648%;top:36.357%" data-place="orlando" aria-label="Орландо — Города" aria-pressed="false" aria-controls="place-description">
+        <span class="mark"></span><span aria-hidden="true" class="placename">Орландо</span></button><button class="spot water" style="left:21.919%;top:30.621%" data-place="lake-powell" aria-label="Водохранилище Пауэлл — Вода" aria-pressed="false" aria-controls="place-description">
+        <span class="mark"></span><span aria-hidden="true" class="placename">Пауэлл</span></button><button class="spot climate" style="left:18.457%;top:15.56%" data-place="alaska" aria-label="Ледник Колумбия — Климат" aria-pressed="false" aria-controls="place-description">
+        <span class="mark"></span><span aria-hidden="true" class="placename">Ледник Колумбия</span></button>
+        </div>
+        <div class="map-tools">
+          <button data-zoom="in" aria-label="Увеличить карту" title="Увеличить"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+          <button data-zoom="out" aria-label="Уменьшить карту" title="Уменьшить"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <button data-zoom="fit" aria-label="Показать всю карту" title="Показать всю карту"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5"/></svg></button>
+        </div>
+        <a class="attribution" href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth <svg class="icon diag" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <section class="facts" aria-label="История выбранного места">
+        <div class="place-nav">
+          <button class="round" data-turn="-1" aria-label="Предыдущее место"><svg class="icon left" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+          <span><b>01</b> / 09</span>
+          <button class="round" data-turn="1" aria-label="Следующее место"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <div id="place-description" aria-live="polite" aria-atomic="true"><article class="location water" data-card="aral" >
+      <figure>
+        <img src="assets/photos/aral-14.webp" alt="Спутниковый снимок с обнажившимся дном Южного Арала" >
+        <figcaption><span class="topic"><i></i>Вода</span><a href="https://science.nasa.gov/earth/earth-observatory/the-aral-sea-loses-its-eastern-lobe-84437/" target="_blank" rel="noopener noreferrer" aria-label="Снимок и материал NASA, 2014">NASA · 2014 <svg class="icon diag" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></figcaption>
+      </figure>
+      <div class="detail">
+        <div class="area">Казахстан и Узбекистан</div>
+        <h2>Аральское море</h2><p>Воду из Амударьи и Сырдарьи отводили на орошение. В августе 2014 года восточный бассейн Южного Арала высох.</p>
+        <h3>Что можно сделать</h3><p>На севере Кокаральская плотина помогла удержать воду. На юге ключевой вопрос — сколько воды из рек доходит до моря.</p>
+        <a class="read-link" href="index.html#aral">Сравнить два снимка <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </article><article class="location water" data-card="padma-river" hidden>
+      <figure>
+        <img src="assets/atlas/padma-river.webp" alt="Рукава Падмы и песчаные отмели среди полей" loading="lazy">
+        <figcaption><span class="topic"><i></i>Вода</span><a href="https://science.nasa.gov/earth/earth-observatory/world-of-change/padma-river/" target="_blank" rel="noopener noreferrer" aria-label="Снимок и материал NASA, 2018">NASA · 2018 <svg class="icon diag" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></figcaption>
+      </figure>
+      <div class="detail">
+        <div class="area">Бангладеш</div>
+        <h2>Река Падма</h2><p>Русло Падмы постоянно меняется. Когда река размывает берег, жители могут потерять поля, дома и привычные переправы.</p>
+        <h3>Что можно сделать</h3><p>Снимки разных лет показывают, куда смещается русло. По этим данным можно выбирать более безопасные места для дорог и жилья.</p>
+        
+      </div>
+    </article><article class="location city" data-card="shanghai" hidden>
+      <figure>
+        <img src="assets/atlas/shanghai.webp" alt="Застройка Шанхая у устья Янцзы, мозаика из снимков Landsat" loading="lazy">
+        <figcaption><span class="topic"><i></i>Города</span><a href="https://science.nasa.gov/earth/earth-observatory/world-of-change/shanghai/" target="_blank" rel="noopener noreferrer" aria-label="Снимок и материал NASA, 2013–2017">NASA · 2013–2017 <svg class="icon diag" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></figcaption>
+      </figure>
+      <div class="detail">
+        <div class="area">Китай</div>
+        <h2>Шанхай</h2><p>Серые участки на снимке — городская застройка. С ростом Шанхая её площадь увеличилась. Камень и асфальт накапливают тепло.</p>
+        <h3>Что можно сделать</h3><p>Затенённые улицы и парки дают людям прохладу. Начать стоит с дорог к остановкам, где много пешеходов.</p>
+        <a class="read-link" href="solutions.html#heat">Как вернуть тень <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </article><article class="location climate" data-card="australia_ndvi" hidden>
+      <figure>
+        <img src="assets/atlas/australia_ndvi.webp" alt="Карта отклонений индекса растительности в бассейне Муррея за сентябрь 2006 года" loading="lazy">
+        <figcaption><span class="topic"><i></i>Климат</span><a href="https://science.nasa.gov/earth/earth-observatory/world-of-change/australia_ndvi/" target="_blank" rel="noopener noreferrer" aria-label="Снимок и материал NASA, 2006">NASA · 2006 <svg class="icon diag" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></figcaption>
+      </figure>
+      <div class="detail">
+        <div class="area">Австралия</div>
+        <h2>Долина Муррея</h2><p>Во время засухи растениям не хватало воды. Коричневым отмечены участки, где зелени в сентябре было меньше обычного для этого месяца.</p>
+        <h3>Что можно сделать</h3><p>Сравнение этих карт с запасами воды в почве помогает заранее пересматривать график полива и выбирать подходящие культуры.</p>
+        
+      </div>
+    </article><article class="location wild" data-card="etosha" hidden>
+      <figure>
+        <img src="assets/atlas/etosha.webp" alt="Следы пожара к западу от солончака Этоша" loading="lazy">
+        <figcaption><span class="topic"><i></i>Экосистемы</span><a href="https://science.nasa.gov/earth/earth-observatory/world-of-change/etosha/" target="_blank" rel="noopener noreferrer" aria-label="Снимок и материал NASA, 2012">NASA · 2012 <svg class="icon diag" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></figcaption>
+      </figure>
+      <div class="detail">
+        <div class="area">Намибия</div>
+        <h2>Парк Этоша</h2><p>Тёмные пятна рядом с белым солончаком — выгоревшие участки саванны. После долгих лет подавления пожаров сухая трава может накапливаться.</p>
+        <h3>Что можно сделать</h3><p>Специалисты парка следят за состоянием трав и погодой. Так они оценивают риск распространения огня и сохраняют убежища для животных.</p>
+        
+      </div>
+    </article><article class="location wild" data-card="amazon" hidden>
+      <figure>
+        <img src="assets/atlas/amazon.webp" alt="Светлые просеки и участки вырубки среди тропических лесов Бразилии" loading="lazy">
+        <figcaption><span class="topic"><i></i>Экосистемы</span><a href="https://science.nasa.gov/earth/earth-observatory/world-of-change/amazon-deforestation/" target="_blank" rel="noopener noreferrer" aria-label="Снимок и материал NASA, 2012">NASA · 2012 <svg class="icon diag" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></figcaption>
+      </figure>
+      <div class="detail">
+        <div class="area">Бразилия</div>
+        <h2>Леса Рондонии</h2><p>Светлые полосы тянутся от дорог в глубь Амазонии. Там лес уступил место полям и пастбищам. Диким животным труднее добраться до воды и пищи.</p>
+        <h3>Что можно сделать</h3><p>Сохранять полосы леса между участками и восстанавливать растительность вдоль рек, чтобы животные могли перемещаться.</p>
+        <a class="read-link" href="solutions.html#habitat">Пути для животных <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </article><article class="location city" data-card="orlando" hidden>
+      <figure>
+        <img src="assets/atlas/orlando.webp" alt="Окрестности Орландо в условных цветах, тёмные озёра среди застройки" loading="lazy">
+        <figcaption><span class="topic"><i></i>Города</span><a href="https://science.nasa.gov/earth/earth-observatory/world-of-change/orlando/" target="_blank" rel="noopener noreferrer" aria-label="Снимок и материал NASA, 2014">NASA · 2014 <svg class="icon diag" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></figcaption>
+      </figure>
+      <div class="detail">
+        <div class="area">Флорида, США</div>
+        <h2>Орландо</h2><p>В условных цветах растительность выглядит красной, а новые кварталы — серыми. Там, где вместо грунта появляется асфальт, ливень быстрее наполняет водостоки.</p>
+        <h3>Что можно сделать</h3><p>Проницаемые покрытия и дождевые сады удерживают часть осадков там, где они выпали, и замедляют сток к озёрам.</p>
+        <a class="read-link" href="solutions.html#rain">Как устроен дождевой сад <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </article><article class="location water" data-card="lake-powell" hidden>
+      <figure>
+        <img src="assets/atlas/lake-powell.webp" alt="Узкая полоса воды среди каньонов верхней части водохранилища Пауэлл" loading="lazy">
+        <figcaption><span class="topic"><i></i>Вода</span><a href="https://science.nasa.gov/earth/earth-observatory/world-of-change/lake-powell/" target="_blank" rel="noopener noreferrer" aria-label="Снимок и материал NASA, 2021">NASA · 2021 <svg class="icon diag" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></figcaption>
+      </figure>
+      <div class="detail">
+        <div class="area">Юта и Аризона, США</div>
+        <h2>Водохранилище Пауэлл</h2><p>Река Колорадо наполняет водохранилище талой водой из Скалистых гор. Длительная засуха и большой расход воды привели к падению уровня.</p>
+        <h3>Что можно сделать</h3><p>Сопоставлять запас снега и прогноз притока с потребностями городов и ферм. В маловодные годы заранее снижать расход.</p>
+        
+      </div>
+    </article><article class="location climate" data-card="alaska" hidden>
+      <figure>
+        <img src="assets/atlas/alaska.webp" alt="Ледник Колумбия на снимке Landsat в условных цветах" loading="lazy">
+        <figcaption><span class="topic"><i></i>Климат</span><a href="https://science.nasa.gov/earth/earth-observatory/world-of-change/columbia-glacier/" target="_blank" rel="noopener noreferrer" aria-label="Снимок и материал NASA, 2024">NASA · 2024 <svg class="icon diag" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></figcaption>
+      </figure>
+      <div class="detail">
+        <div class="area">Аляска, США</div>
+        <h2>Ледник Колумбия</h2><p>С 1980 года край ледника быстро отступает. Когда наземный лёд попадает в океан, уровень моря повышается.</p>
+        <h3>Что можно сделать</h3><p>Спутниковые измерения помогают уточнять прогнозы для побережий. Сокращение выбросов ограничивает дальнейшее потепление.</p>
+        <a class="read-link" href="solutions.html#energy">Энергия и выбросы <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </article></div>
+      </section>
+    </div>
+    <div class="map-note">Точки обозначают районы наблюдений. Снимки NASA сделаны в разные годы, некоторые показаны в условных цветах.</div>
+  </div></main>
+<footer><div class="wrap foot"><a class="logo" href="index.html" aria-label="Terranova — Главная"><img src="assets/logo.svg" alt="">TERRANOVA</a><span>Экология, природа и человек</span><a class="back" href="#main">Наверх <svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></footer>
+</body></html>

@@ -1,0 +1,5 @@
+LOST SIGNAL 1.1 • Мёртвая частота
+
+Изображения студии, аппаратной и крыши сгенерированы для игры. Эффекты созданы с помощью CSS, SVG, Web Animations и Canvas. Фон студии и звуки приборов синтезированы с помощью Web Audio.
+
+Первый разговор Дэна с незнакомцем смонтирован из варианта Б, созданного с помощью [Qwen3-TTS VoiceDesign](https://huggingface.co/onnx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign). Остальные реплики синтезированы с помощью [Silero Models v5_ru](https://github.com/snakers4/silero-models) с голосами aidar, eugene, baya и kseniya. Проведены монтаж пауз, обработка темпа и интонации, фильтрация и выравнивание громкости. [Лицензия модели CC BY-NC-SA 4.0](https://github.com/snakers4/silero-models/blob/master/LICENSE). Эта сборка предназначена для некоммерческого показа. Перед коммерческим использованием нужно проверить права на озвучку или заменить её.

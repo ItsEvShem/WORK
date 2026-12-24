@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>О нас — TERRANOVA</title>
+<meta name="description" content="TERRANOVA — сайт об экологии. Здесь можно проследить путь дождевой капли, сравнить снимки Аральского моря и узнать, как сохраняют места обитания редких животных.">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="preload" href="assets/Onest.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="journal.css">
+
+<script src="app.js" defer></script>
+<script src="journal.js" defer></script>
+</head>
+<body class="inside">
+<a href="#main" class="skip">К содержанию</a>
+<header><div class="wrap top">
+<a class="logo" href="index.html" aria-label="Terranova — Главная"><img src="assets/logo.svg" alt="">TERRANOVA</a>
+<button id="menu" aria-expanded="false" aria-label="Меню" aria-controls="nav"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+<nav id="nav" aria-label="Разделы"><a href="ecology.html" >Экология</a><a href="problems.html" >Проблемы</a><a href="animals.html" >Животные</a><a href="solutions.html" >Решения</a><a href="mars.html" >Марс</a><a href="map.html" >Карта мира</a><a href="about.html" aria-current="page">О нас</a></nav>
+</div></header>
+<main id="main"><div class="progress"></div><article class="wrap article about-article">
+    <a class="return" href="index.html#start"><svg class="icon left" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg> На главную</a>
+    <div class="lead">
+      <div class="summary"><div class="kicker">О нас</div><h1>О TERRANOVA</h1><p>TERRANOVA — сайт об экологии. Здесь можно проследить путь дождевой капли, сравнить снимки Аральского моря и узнать, как сохраняют места обитания редких животных.</p></div>
+      <figure class="cover"><img src="assets/photos/mist.webp" alt="Пороги реки в туманной лесной долине" fetchpriority="high"><figcaption><a class="credit" href="https://unsplash.com/photos/2Hzmz15wGik" target="_blank" rel="noopener noreferrer">pine watt / Unsplash <svg class="icon diag" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></figcaption></figure>
+    </div>
+    <div class="reading">
+      <div class="contents"><h2>В этом разделе</h2><a href="#why"><span>01</span>Зачем мы об этом пишем</a><a href="#guide"><span>02</span>Как читать материалы</a><a href="#facts"><span>03</span>Что считаем доказательством</a></div>
+      <div class="text">
+        <section id="why"><h2>Зачем мы об этом пишем</h2><p>В жару хочется найти тень, а после дождя приходится обходить лужи. Такие мелочи многое рассказывают об устройстве города. Мы начинаем с обычных наблюдений и разбираемся, как они связаны с водой, климатом и биоразнообразием.</p></section><section id="guide"><h2>Как читать материалы</h2><p>На главной странице у каждой иллюстрации есть три точки с короткими пояснениями. Через меню можно сразу перейти к нужной теме. В разделе о проблемах рядом с описанием причин есть ссылка на соответствующее решение.</p><a class="read-link" href="map.html">Открыть карту мира <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><a class="read-link" href="index.html#photos">Смотреть фотоистории <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></section><section id="facts"><h2>Что считаем доказательством</h2><p>Для материалов используем публикации научных организаций и природоохранных служб. Ссылки собраны в конце статей. Для отдельных проектов указываем, какие вопросы изучают и какие результаты уже доступны.</p></section>
+        <aside><h3>О снимках и иллюстрациях</h3><p>Объёмные иллюстрации на главной созданы с помощью генеративной модели. У фотографий и спутниковых снимков указаны авторы и источники. Марсианская панорама показывает поверхность планеты, а не образец из опыта.</p></aside>
+        
+      </div>
+    </div>
+    <a class="next" href="ecology.html"><span>Следующий раздел</span><b>Экология</b><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+  </article></main>
+<footer><div class="wrap foot"><a class="logo" href="index.html" aria-label="Terranova — Главная"><img src="assets/logo.svg" alt="">TERRANOVA</a><span>Экология, природа и человек</span><a class="back" href="#main">Наверх <svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></footer>
+</body></html>

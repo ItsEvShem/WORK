@@ -1,0 +1,139 @@
+/* Оформление карты */
+.water{--hue:#1664ad}.climate{--hue:#cc5222}.wild{--hue:#117046}.city{--hue:#8354a7}
+.atlas{padding-top:clamp(32px,4vw,77px);padding-bottom:36px}
+.map-intro,.map-layout,.filters,.filters button,.topic,.place-nav,.location figcaption,.location figcaption a,.map-tools,.map-tools button,.attribution{display:flex;align-items:center}
+.map-intro{justify-content:space-between;gap:22px;flex-wrap:wrap;margin-bottom:clamp(24px,2.6vw,60px)}
+.map-intro h1{font-size:clamp(52px,4.85vw,88px);letter-spacing:-.061em}
+.map-intro p{margin-top:14px;color:#47564c;letter-spacing:-.02em;line-height:1.45;font-size:clamp(16px,1.2vw,22px)}
+.filters{gap:8px;flex-wrap:wrap}
+.filters button,.topic{gap:8px;padding:.75em 1.05em;font-size:clamp(14px,1.02vw,19px);font-weight:520;border:1px solid #d6deda;border-radius:30px;white-space:nowrap;line-height:1.12}
+.filters i,.topic i{width:.62em;height:.62em;border-radius:100%;background:var(--hue)}
+.filters button:hover{border-color:var(--green)}
+.filters button[aria-pressed=true]{color:white;border-color:var(--hue,var(--green));background:var(--hue,var(--green))}
+.filters button[aria-pressed=true] i{background:white}
+.map-layout{align-items:stretch;gap:clamp(16px,1.7vw,36px)}
+.ocean,.facts{border:1px solid #d5e3de;overflow:hidden;border-radius:18px;position:relative}
+.ocean{flex:1;isolation:isolate;user-select:none;min-height:clamp(490px,39vw,740px);background:#e4f1f2;touch-action:pan-y}
+.ocean.zoomed{cursor:grab;touch-action:none}
+.ocean.dragging{cursor:grabbing}
+.sheet{position:absolute;top:0;left:0;width:100%;aspect-ratio:3480/1640}
+.sheet img{width:100%;height:100%;pointer-events:none;position:absolute;inset:0}
+.relief{filter:saturate(1.25) contrast(1.05)}
+.graticule{opacity:.88}
+.ocean-name{position:absolute;font-size:clamp(9px,.83vw,15px);transform:translate(-50%,-50%);text-align:center;letter-spacing:.08em;color:#407482;line-height:1.4;pointer-events:none;font-style:italic}
+.spot{position:absolute;transform:translate(-50%,-50%);width:42px;height:42px;touch-action:manipulation;border-radius:50%}
+.spot[hidden]{display:none}
+.mark,.placename{position:absolute;left:50%;pointer-events:none}
+.mark{top:50%;width:18px;height:18px;border:3px solid white;border-radius:100%;background:var(--hue);box-shadow:0 2px 7px #05221f4d,0 0 0 5px color-mix(in srgb,var(--hue) 16%,transparent);transform:translate(-50%,-50%);transition:transform .2s}
+.spot[aria-pressed=true],.spot:focus-visible{z-index:2}
+.spot[aria-pressed=true] .mark,.spot:hover .mark{transform:translate(-50%,-50%) scale(1.35)}
+.placename{font-size:clamp(13px,.96vw,19px);background:#112e25;color:white;font-weight:550;border-radius:7px;padding:8px 12px;bottom:calc(50% + 22px);line-height:1.2;white-space:nowrap;transform:translate(-50%,5px);box-shadow:0 2px 9px #1f3a281c;opacity:0;transition:opacity .2s,transform .2s}
+.placename:before{content:'';position:absolute;width:10px;height:10px;background:inherit;left:calc(50% - 5px);bottom:-4px;transform:rotate(45deg)}
+.spot:is([aria-pressed=true],:hover,:focus-visible) .placename{opacity:1;transform:translate(-50%,0)}
+.spot:hover{z-index:3}
+.ocean:has(.spot:hover) .spot:not(:hover) .placename{opacity:0}
+.map-tools{position:absolute;bottom:18px;left:18px;gap:1px;background:white;box-shadow:0 2px 10px #0b352a19;border-radius:10px;padding:4px;z-index:5}
+.map-tools button{justify-content:center;width:38px;height:36px;border-radius:6px}
+.map-tools button:hover:enabled{background:#e5efe9}
+.map-tools button:disabled{opacity:.35;cursor:default}
+.attribution{position:absolute;bottom:18px;right:20px;background:#e4f1f2ca;color:#406365;line-height:1.5;font-size:12px;padding:2px 4px;border-radius:4px;gap:4px;z-index:4}
+.attribution:hover{text-decoration:underline}
+.attribution svg{width:14px;height:14px}
+.facts{width:32%;min-width:315px;display:flex;flex-direction:column;justify-content:space-between;--gutter:clamp(20px,1.72vw,34px)}
+.location figure{position:relative;height:clamp(128px,11.35vw,216px);background:#dfe8e4}
+.location img{display:block;width:100%;height:100%;object-fit:cover}
+.location figcaption{position:absolute;inset:0;justify-content:space-between;align-items:flex-end;padding:0 var(--gutter) 16px;background:linear-gradient(transparent 35%,#001510ac)}
+.topic{background:white;border:none;font-size:clamp(12px,.88vw,16px);padding:.6em 1em}
+.location figcaption a{color:white;font-size:clamp(12px,.86vw,16px);gap:6px;padding-block:5px;font-weight:530}
+.location figcaption a:hover{text-decoration:underline}
+.detail{padding:var(--gutter);font-size:clamp(15px,1.08vw,20px);line-height:1.47;letter-spacing:-.012em;color:#3d4942}
+.area{color:#547060;font-size:.91em;font-weight:510}
+.detail h2{font-size:clamp(26px,2.1vw,40px);font-weight:680;color:var(--ink);line-height:1.1;letter-spacing:-.05em;margin:5px 0 13px}
+.detail h3{font-size:1em;letter-spacing:-.02em;font-weight:680;color:var(--green);margin:14px 0 3px}
+.detail .read-link{font-size:1em;margin-top:16px}
+.place-nav{justify-content:space-between;order:2;margin:0 var(--gutter);padding-block:14px;border-top:1px solid var(--line)}
+.place-nav .round{height:38px;font-size:15px}
+.place-nav span{font-variant-numeric:tabular-nums;word-spacing:4px;color:#69776c;font-size:15px}
+.place-nav b{color:var(--green)}
+.location:not([hidden]) .detail{animation:zoom-in .28s ease}
+@keyframes zoom-in{from{opacity:.3;transform:translateY(4px)}}
+.map-note{max-width:72ch;font-size:clamp(13px,.95vw,18px);line-height:1.45;margin-top:18px;color:#59645f}
+body:has(.atlas) footer{border-top:1px solid var(--line)}
+@media(min-width:901px) and (max-width:1230px){
+ .map-intro{gap:18px}.atlas{padding-top:28px}
+ .map-intro p{margin-top:10px}
+ .ocean-name{font-size:10px}
+}
+@media(max-width:900px){
+ .atlas{padding-top:28px}
+ .map-intro{gap:17px}
+ .map-intro p{margin-top:10px}
+ .map-layout{flex-direction:column}
+ .facts{width:100%;min-width:0;flex-direction:column-reverse}
+ .place-nav{order:2;padding-block:10px;border:0}
+ .ocean{min-height:0;flex:none;aspect-ratio:1.64}
+ .location:not([hidden]){display:grid;grid-template-columns:38% 1fr;align-items:stretch}
+ .location figure{height:auto}
+ .location img{position:absolute;inset:0}
+ .location figcaption{padding:14px;align-items:flex-start;flex-direction:column;background:linear-gradient(transparent 60%,#07281bb5)}
+ .filters button{font-size:13px;padding:10px 12px}
+ .map-tools{bottom:10px;left:10px;padding:2px}
+ .attribution{bottom:11px;right:10px;font-size:11px}
+}
+@media(max-width:640px){
+ .map-intro h1{font-size:clamp(39px,10vw,52px)}
+ .map-intro p{font-size:15px}
+ .map-intro{gap:15px;margin-bottom:17px}
+ .filters{gap:7px}
+ .filters button{padding:9px 12px;font-size:13px;gap:6px}
+ .ocean{height:clamp(267px,70vw,370px);aspect-ratio:auto}
+ .spot{width:30px;height:30px}
+ .mark{width:14px;height:14px;border-width:2px;box-shadow:0 0 0 3px color-mix(in srgb,var(--hue) 15%,transparent)}
+ .placename{bottom:calc(50% + 16px);font-size:11px;padding:6px 8px}
+ .ocean-name{display:none}
+ .location:not([hidden]){display:block}
+ .location figure{height:124px}
+ .location img{position:static}
+ .location figcaption{flex-direction:row;align-items:end;padding-inline:var(--gutter)}
+ .map-layout{gap:12px}
+ .map-tools button{width:34px;height:34px}
+ .map-tools{left:8px;bottom:8px}
+ .place-nav{padding-block:8px}
+ .place-nav .round{height:35px}
+ .detail{padding:16px var(--gutter) 21px}
+ .area{font-size:13px}
+ .map-note{margin-top:14px}
+ .facts,.ocean{border-radius:13px}
+}
+.spot.near-top .placename{bottom:auto;top:calc(50% + 17px)}
+.spot.near-top .placename::before{bottom:auto;top:-4px}
+@media(min-width:901px) and (max-height:830px){
+ .atlas{padding-top:24px}
+ .map-intro{margin-bottom:23px}
+ .map-intro h1{font-size:clamp(41px,3.9vw,55px)}
+ .map-intro p{margin-top:8px;font-size:15px}
+ .ocean{min-height:min(460px,65vh)}
+ .facts{--gutter:18px}
+ .location figure{height:clamp(105px,16svh,132px)}
+ .detail{font-size:15px;line-height:1.4}
+ .detail h2{margin:4px 0 10px}
+ .detail h3,.detail .read-link{margin-top:11px}
+ .place-nav{padding-block:9px}
+ .map-note{margin-top:14px}
+}
+@media(min-width:901px) and (max-width:1080px){
+ .filters button{font-size:13px;padding:9px 10px}
+ .filters{gap:5px}
+ .map-intro{gap:12px}
+ .spot{width:32px;height:32px}
+ .map-intro p{font-size:14px}
+}
+@media(min-width:641px) and (max-width:900px){
+ .location figure{min-height:220px}
+}
+/* Карта и кнопки остаются на месте при смене описания. */
+@media(min-width:901px){
+ #place-description{display:grid}
+ .location{grid-area:1/1}
+ .location[hidden]{display:block;visibility:hidden;pointer-events:none}
+}
