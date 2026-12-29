@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#18130f">
+  <title>OBSCURA — фотостудия в Ташкенте · Концепт EVSHEM</title>
+  <meta name="description" content="Портреты, мода и предметная фотография. Соберите подборку кадров, примерьте свет и рассчитайте стоимость съёмки. Демопроект EVSHEM.">
+  <link rel="canonical" href="https://itsevshem.github.io/WORK/obscura/">
+  <meta property="og:title" content="OBSCURA — искусство видеть иначе">
+  <meta property="og:description" content="Интерактивная фотостудия. Три зала, три схемы света и персональный план съёмки. Демо EVSHEM.">
+  <meta property="og:url" content="https://itsevshem.github.io/WORK/obscura/">
+  <meta property="og:image" content="https://itsevshem.github.io/WORK/obscura/media/cover.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="media/iris.svg">
+  <link rel="preload" href="media/amber.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="media/Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="media/Regular_Italic.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="studio.js"></script>
+</head>
+<body id="top">
+  <svg class="bank" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M20.6 5.8a5.3 5.3 0 0 0-7.5 0L12 6.9l-1.1-1.1a5.3 5.3 0 0 0-7.5 7.5l8.6 8.1 8.6-8.1a5.3 5.3 0 0 0 0-7.5Z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m3 12 6 6L21 6"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17"/></symbol>
+    <symbol id="compare" viewBox="0 0 28 24"><path d="m9 7-5 5 5 5m10-10 5 5-5 5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+  </svg>
+  <a href="#works" class="skip">К портфолио</a>
+  <header id="mast">
+    <div class="wrap navline">
+      <a class="logo" href="#top" aria-label="OBSCURA, в начало"><img src="media/iris.svg" alt="" width="40" height="40">OBSCURA</a>
+      <nav aria-label="Основная навигация" id="nav">
+        <a href="#works">Портфолио</a><a href="#rooms">Залы</a><a href="#lights">Свет</a><a href="#prices">Стоимость</a><a href="#studio">О студии</a>
+      </nav>
+      <div class="actions">
+        <button class="collection" data-action="saved" aria-label="Избранное"><svg><use href="#heart"/></svg><span hidden></span></button>
+        <button class="cta outline" data-action="book">Забронировать <svg><use href="#up-right"/></svg></button>
+        <button class="menu" data-action="menu" aria-controls="nav" aria-label="Открыть меню" aria-expanded="false"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="cover" id="cover" aria-label="Избранные кадры" aria-roledescription="карусель">
+      <div class="visuals" aria-hidden="true">
+        <img class="active" src="media/amber.webp" width="1774" height="887" fetchpriority="high" alt="">
+        <img src="media/silk.webp" width="1774" height="887" fetchpriority="low" alt="">
+        <img src="media/stone.webp" width="1774" height="887" fetchpriority="low" alt="">
+      </div>
+      <div class="wrap cover-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Фотостудия <i></i> Ташкент</p>
+          <h1>Искусство<br><em>видеть иначе</em></h1>
+          <div class="hero-links">
+            <button class="cta ivory" data-action="book">Собрать съёмку <svg><use href="#up-right"/></svg></button>
+            <a class="more" href="#works">Смотреть работы <svg class="down"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="reel">
+          <div class="pager">
+            <button class="round" data-action="hero-prev" aria-label="Предыдущий кадр"><svg class="prev"><use href="#arrow"/></svg></button>
+            <button class="round" data-action="hero-next" aria-label="Следующий кадр"><svg><use href="#arrow"/></svg></button>
+            <div class="counter"><b>01</b><i></i>03</div>
+          </div>
+          <div class="miniatures" aria-label="Выбор обложки">
+            <button data-action="cover" data-id="0" aria-label="Портрет" aria-pressed="true"><img src="media/amber.webp" alt=""></button>
+            <button data-action="cover" data-id="1" aria-label="Мода" aria-pressed="false"><img src="media/silk.webp" alt=""></button>
+            <button data-action="cover" data-id="2" aria-label="Предметы" aria-pressed="false"><img src="media/stone.webp" alt=""></button>
+          </div>
+          <p class="sr" role="status" id="slide-name"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="works" class="wrap block">
+      <div class="titleline">
+        <h2>Портфолио</h2>
+        <div class="filters" role="group" aria-label="Жанр съёмки">
+          <button data-action="filter" data-id="all" aria-pressed="true">Все</button>
+          <button data-action="filter" data-id="0" aria-pressed="false">Портрет</button>
+          <button data-action="filter" data-id="1" aria-pressed="false">Мода</button>
+          <button data-action="filter" data-id="2" aria-pressed="false">Предметы</button>
+        </div>
+      </div>
+      <div class="grid" id="frames"></div>
+      <noscript>Чтобы открыть галерею и настроить съёмку, включите JavaScript.</noscript>
+      <div class="under">
+        <p>Отмечайте кадры сердцем, чтобы собрать референсы для съёмки.</p>
+        <button class="more" data-action="saved"><svg><use href="#heart"/></svg>Моя подборка <span id="fav-num">(0)</span></button>
+      </div>
+    </section>
+    <section id="rooms" class="wrap block ruled">
+      <div class="titleline"><h2>Залы студии</h2><div id="room-tabs" class="filters" role="group" aria-label="Выбор зала"></div></div>
+      <div class="room-view">
+        <div class="room-photo"><img loading="lazy" id="room-image" src="media/loft.avif" alt="Светлый зал с большим окном и белым фоном"></div>
+        <div id="room-text" aria-live="polite"></div>
+      </div>
+    </section>
+    <section id="lights" class="dark">
+      <div class="wrap block lab">
+        <div class="lab-copy">
+          <p class="eyebrow">Световая проба</p>
+          <h2>Один портрет.<br><em>Три настроения.</em></h2>
+          <div id="light-tabs" role="group" aria-label="Схемы света"></div>
+          <p class="annotation" id="light-text" aria-live="polite"></p>
+          <button data-action="light-book" class="cta ivory">Выбрать этот свет <svg><use href="#up-right"/></svg></button>
+        </div>
+        <div class="compare-col">
+          <div class="comparison">
+            <img loading="lazy" class="after" src="media/hard.webp" alt="Портрет при контрастном свете">
+            <img loading="lazy" class="before" src="media/hard.webp" alt="">
+            <div class="axis"><span><svg><use href="#compare"/></svg></span></div>
+            <span class="tag left">До</span><span class="tag right">После</span>
+            <input type="range" min="0" max="100" value="42" aria-label="Сравнить цветокоррекцию до и после">
+          </div>
+          <p>Цветокоррекция · Передвиньте разделитель</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap block" id="prices">
+      <div class="titleline"><h2>Стоимость съёмки</h2><p class="quiet">Включены зал, фотограф и обработка</p></div>
+      <div id="rates"></div>
+      <p class="fine">Демонстрационные цены в узбекских сумах. Итог зависит от зала, длительности и дополнительных услуг.</p>
+    </section>
+    <section class="wrap block ruled about" id="studio">
+      <div><p class="eyebrow">О студии</p><h2>Как проходит<br><em>съёмка</em></h2></div>
+      <div>
+        <p class="lead">Начинаем с одного кадра. Покажите, что вам в нём близко — свет на лице, движение ткани или тень на стене.</p>
+        <p class="quiet">По подборке фотограф предложит фон, ракурс и схему света. На площадке сначала сделаем несколько проб и вместе посмотрим их на мониторе. Затем снимем серию.</p>
+        <details><summary>Если я впервые перед камерой?</summary><p>Начнём с простых движений. Фотограф покажет, куда смотреть, как повернуться к свету и что делать с руками. Заранее учить позы не нужно.</p></details>
+        <details><summary>Что взять с собой?</summary><p>Два комплекта одежды, чистую сменную обувь и аксессуары. Для съёмки предметов пригодятся запасные экземпляры и упаковка без царапин.</p></details>
+        <details><summary>Когда будут готовы фотографии?</summary><p>В базовом пакете обработка занимает до семи дней после отбора. В конструкторе можно выбрать подготовку за 48 часов.</p></details>
+        <details><summary>Как работает запись на этом сайте?</summary><p>OBSCURA — вымышленная фотостудия. В демоверсии можно выбрать условное время и сохранить расчёт. Персональные данные и оплата не нужны, реальная запись не создаётся.</p></details>
+      </div>
+    </section>
+    <section class="final dark">
+      <img loading="lazy" src="media/silk.webp" alt="">
+      <div class="wrap"><h2>Ваша <em>съёмка</em></h2><button data-action="book" class="cta ivory">Выбрать дату <svg><use href="#up-right"/></svg></button></div>
+    </section>
+  </main>
+  <footer class="dark">
+    <div class="wrap">
+      <a href="#top" class="logo"><img src="media/iris.svg" width="36" height="36" alt="">OBSCURA</a>
+      <span>Демопроект <a href="../">EVSHEM</a> · Ташкент</span>
+      <button class="credits" data-action="credits">Об изображениях</button>
+      <a class="more" href="#top">Наверх <svg class="up"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <header class="panel-head">
+      <h2 id="panel-title"></h2>
+      <button class="round" data-action="close" aria-label="Закрыть" autofocus><svg><use href="#close"/></svg></button>
+    </header>
+    <div id="inside"></div>
+    <div class="toast" id="panel-toast" role="status" hidden></div>
+  </dialog>
+  <div role="status" class="toast" hidden></div>
+</body>
+</html>

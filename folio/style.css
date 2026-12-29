@@ -48,6 +48,20 @@ h2{font-size:clamp(48px,4.4vw,84px);line-height:1.06;letter-spacing:-.04em}
 .cover img,.cover:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .9s cubic-bezier(.21,.7,.24,1)}
 .cover:after{content:"";z-index:-1;box-shadow:inset 0 0 0 1px #ffedd012;border-radius:inherit}
 .cover h3{color:#fff;font-size:10cqw;line-height:1;font-weight:800;letter-spacing:.025em}
+.obscura h3{font-size:6.3cqw;letter-spacing:.13em;font-weight:500;color:#fff9ef}
+.obscura img{object-position:65% 50%}
+.obscura:after{background:linear-gradient(90deg,#10090564,transparent 60%)}
+.explore{display:none}
+@media(min-width:741px){
+  .featured{grid-column:1/-1}
+  .featured .project{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:clamp(20px,2.1vw,38px)}
+  .featured .project>div+div{padding:0 4%}
+  .featured h4{margin:0 0 13px;font:400 clamp(31px,3.1vw,57px)/1.08 var(--serif)}
+  .featured p{max-width:44ch}
+  .explore{display:flex;align-items:center;gap:9px;font-size:15px;color:var(--copper);margin-top:22px}
+  .explore svg{width:16px}
+  .project:hover .explore{color:var(--ivory)}
+}
 .raw h3{transform:scaleX(1.15);transform-origin:left}
 .raw sup{font-size:2.1cqw;vertical-align:top;line-height:1.7;margin-left:.34em;font-weight:500}
 .raw:after{background:linear-gradient(90deg,#03110ea8,transparent 62%)}
