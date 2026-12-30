@@ -178,3 +178,13 @@ footer .brand{margin-right:auto;font-size:18px;color:var(--ivory);gap:6px}
   :root{scroll-behavior:auto}
   *{transition:none!important}
 }
+
+.limone h3{font:400 13.5cqw/1 var(--serif);letter-spacing:-.065em;color:#fff8db;-webkit-text-stroke:.15cqw}
+.limone:after{background:linear-gradient(90deg,#13190485,#15260b60 37%,transparent 72%)}
+.rift{background:radial-gradient(circle at 67% 43%,#ffe684,#ff9140 45%,#ff7328);color:#201336}
+.rift h3{font:900 16cqw/.87 Onest,Arial,sans-serif;color:inherit;transform:skew(-15deg);letter-spacing:-.09em}
+.rift img{inset:8% auto auto 66%;width:22%;height:87%;object-fit:contain;rotate:15deg;filter:drop-shadow(1cqw 2cqw 1cqw #2c0d2730)}
+.rift img:nth-child(2){rotate:-9deg;left:46%;height:88%;top:5%}
+.rift img:nth-child(3){rotate:-24deg;left:59%;width:19%;height:38%;top:61%}
+.rift .go{color:#201336;background:#fff8dc9e;border-color:#20133688}
+.rift .go:hover{color:#201336}
