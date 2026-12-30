@@ -17,8 +17,10 @@
   <link rel="preload" href="media/amber.webp" as="image" fetchpriority="high">
   <link rel="preload" href="media/Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="media/Regular_Italic.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="studio.css">
-  <script defer src="studio.js"></script>
+  <link rel="stylesheet" href="studio.css?v=2">
+  <script defer src="studio.js?v=2"></script>
+  <link rel="stylesheet" href="reference.css">
+  <script defer src="reference.js"></script>
 </head>
 <body id="top">
   <svg class="bank" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -90,10 +92,45 @@
       <div class="grid" id="frames"></div>
       <noscript>Чтобы открыть галерею и настроить съёмку, включите JavaScript.</noscript>
       <div class="under">
-        <p>Отмечайте кадры сердцем, чтобы собрать референсы для съёмки.</p>
+        <p>Соберите референсы для съёмки или <a href="#brief" class="plain-link">добавьте свой кадр</a>.</p>
         <button class="more" data-action="saved"><svg><use href="#heart"/></svg>Моя подборка <span id="fav-num">(0)</span></button>
       </div>
     </section>
+    <section id="brief" class="wrap ruled brief" aria-labelledby="brief-heading">
+  <div class="brief-copy">
+    <p class="eyebrow">Задание фотографу</p>
+    <h2 id="brief-heading">Ваш <em>референс</em></h2>
+    <p class="quiet">Покажите, какой кадр вы хотите получить. Загрузите пример, выберите пропорции и отметьте, что важно сохранить на съёмке.</p>
+    <input type="file" id="reference" accept="image/jpeg,image/png,image/webp" hidden>
+    <div class="brief-buttons">
+      <button type="button" class="cta ink" id="choose-file">Загрузить фото</button>
+      <button class="plain-link" id="clear-file" hidden>Убрать фото</button>
+    </div>
+    <p class="file-note" id="file-state" role="status">JPG, PNG или WebP до 12 МБ. Можно перетащить файл на эскиз.</p>
+    <div id="ref-controls" hidden>
+      <fieldset><legend>Формат кадра</legend>
+        <div class="picks">
+          <button class="pick" data-ratio="4:5" aria-pressed="true">4 : 5</button>
+          <button class="pick" data-ratio="1:1" aria-pressed="false">1 : 1</button>
+          <button class="pick" data-ratio="3:2" aria-pressed="false">3 : 2</button>
+          <button class="pick" data-ratio="9:16" aria-pressed="false">9 : 16</button>
+        </div>
+      </fieldset>
+      <label class="ref-range">Масштаб<input type="range" min="100" max="220" step="1" id="scale" value="100"><output for="scale">100%</output></label>
+      <label for="remark">Что взять из примера?</label>
+      <textarea maxlength="240" id="remark" placeholder="Например, оставить силуэт в профиль и место для заголовка справа"></textarea>
+      <button id="use-reference" class="cta ink">Включить в план <svg><use href="#up-right"/></svg></button>
+    </div>
+    <p class="file-note">Фото остаётся в этой вкладке до перезагрузки. В PDF попадут только пропорции кадра и заметка. Ретушь выполняет фотограф после съёмки.</p>
+  </div>
+  <div class="proof" id="drop-zone">
+    <div class="proof-top"><span>Obscura</span><span id="proof-label">Пример · 4:5</span></div>
+    <div class="proof-space">
+      <div id="draft"><img src="media/pause.webp" alt="Пример композиции" loading="lazy" draggable="false" id="draft-image"><i></i></div>
+    </div>
+    <p id="move-hint">Эскиз композиции</p>
+  </div>
+</section>
     <section id="rooms" class="wrap block ruled">
       <div class="titleline"><h2>Залы студии</h2><div id="room-tabs" class="filters" role="group" aria-label="Выбор зала"></div></div>
       <div class="room-view">
@@ -146,7 +183,7 @@
   <footer class="dark">
     <div class="wrap">
       <a href="#top" class="logo"><img src="media/iris.svg" width="36" height="36" alt="">OBSCURA</a>
-      <span>Демопроект <a href="../">EVSHEM</a> · Ташкент</span>
+      <span>Демопроект <a href="../">EVSHEM</a> · <a href="https://t.me/ItsEvShem" target="_blank" rel="noopener noreferrer">Telegram ↗</a></span>
       <button class="credits" data-action="credits">Об изображениях</button>
       <a class="more" href="#top">Наверх <svg class="up"><use href="#arrow"/></svg></a>
     </div>

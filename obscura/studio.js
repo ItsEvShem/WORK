@@ -222,6 +222,7 @@ function summary(){
     <p>${lights[plan.light].name} свет · ${count} фото с ретушью<br>Обработка за ${plan.addons.includes(1)?'48 часов':'7 дней'}</p>
     ${plan.date?`<p>${showDate(plan.date)}${plan.time!==null?' · '+showTime(plan.time)+'–'+showTime(plan.time+plan.hours):''}</p>`:''}
     ${refs.length?`<div class="refs" aria-label="Выбранные кадры">${refs.map(i=>thumb(shots[i])).join('')}</div>`:''}
+    ${briefSummary()}
     </aside>`;
 }
 const selectButtons=(action,values,key,html)=>`<div class="picks">${values.map((o,i)=>`<button class="pick" data-action="${action}" data-id="${i}" ${pressed(i===plan[key])}>${html(o,i)}</button>`).join('')}</div>`;
@@ -325,6 +326,7 @@ const submenus={
   'package':i=>start({type:i,room:0}),
   book:()=>hasDraft?builder():start({type:coverIndex,light:shots[coverIndex].light}),
   restart:()=>start(),
+  'edit-brief':()=>{$panel.close();location.hash='brief';$('#brief').scrollIntoView()},
   finish:()=>{hasDraft=false;$panel.close()},
   close:()=>$panel.close(),
   format:i=>{
@@ -380,7 +382,7 @@ document.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
   const d=e.key==='ArrowLeft'?-1:1;
   if($panel.open){if($panel.classList.contains('photo'))moveView(d)}
-  else if($('.cover').getBoundingClientRect().bottom>window.innerHeight/2&&!e.target.matches('input,select'))setCover(coverIndex+d);
+  else if($('.cover').getBoundingClientRect().bottom>window.innerHeight/2&&!e.target.matches('input,select,textarea,#draft'))setCover(coverIndex+d);
 });
 swipe($('.cover'),d=>setCover(coverIndex+d));
 swipe($inside,d=>{if($panel.classList.contains('photo'))moveView(d)});

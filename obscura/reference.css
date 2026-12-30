@@ -1,0 +1,39 @@
+.brief{padding-block:clamp(52px,7vw,125px);display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
+.brief h2{margin:26px 0 20px}
+.brief .quiet{max-width:42ch}
+.brief-buttons{display:flex;gap:18px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.brief-buttons .cta{gap:13px}
+.brief-buttons .cta:before{content:"+";font-size:23px;font-weight:300}
+.file-note{font-size:13px;color:#665f57;margin-top:14px;max-width:52ch}
+#file-state{color:#493c30}
+.brief .ref-range{display:flex;align-items:center;gap:13px;margin:22px 0}
+.brief .ref-range input{flex:1;min-width:56px;accent-color:#5e402c}
+.brief textarea{display:block;margin:9px 0 20px;width:100%;resize:vertical;min-height:85px;font:inherit;background:transparent;border:1px solid #b5aa9b;border-radius:4px;padding:12px}
+.brief label,.brief .plain-link,.brief-edit,.brief-result{font-size:14px}
+.proof{background:#231f1c;color:#eee7de;padding:clamp(17px,2vw,38px);text-align:center}
+.proof.over{outline:2px dashed #f3d1a7;outline-offset:-10px}
+.proof-top{display:flex;justify-content:space-between;letter-spacing:.16em;text-transform:uppercase;font-size:11px}
+.proof p{font-size:13px;color:#d3cbc3}
+.proof-space{height:clamp(315px,33vw,510px);margin:24px auto;display:grid;place-items:center}
+#draft,.small-proof{position:relative;overflow:hidden;isolation:isolate}
+#draft{aspect-ratio:4/5;max-width:100%;height:100%}
+#draft img,.small-proof img{position:absolute;user-select:none;pointer-events:none;object-fit:cover}
+#draft.editable{touch-action:none;cursor:grab}
+#draft.editable:active{cursor:grabbing}
+#draft i,.small-proof:after{content:"";position:absolute;inset:0;background:linear-gradient(to right,transparent calc(100% - 1px),#ffffff52 0) 0 0/33.333% 100%,linear-gradient(transparent calc(100% - 1px),#ffffff52 0) 0 0/100% 33.333%;box-shadow:inset 0 0 0 1px #fff6;pointer-events:none}
+.brief-edit,.brief-result{margin-top:18px}
+.brief-result{border-top:1px solid #cac3b7;padding-top:16px;overflow-wrap:anywhere}
+.brief-result p{margin:8px 0;white-space:pre-line}
+.small-proof{width:100px;margin:12px 0}
+@media(max-width:760px){
+ .brief{grid-template-columns:minmax(0,1fr);gap:18px}
+ .brief-copy{display:contents}
+ .brief h2,.brief-buttons,.brief .file-note{margin:0}
+ .proof{grid-row:6}
+ #ref-controls{grid-row:7}
+ .proof-space{height:min(73vw,360px);margin:14px auto}
+ .brief .cta{height:47px;font-size:14px;padding-inline:17px}
+ #ref-controls fieldset{margin:0}
+ footer .wrap{grid-template-columns:1fr auto}
+}
+@media print{.brief-result .small-proof{display:none}}

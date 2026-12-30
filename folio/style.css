@@ -66,9 +66,11 @@ h2{font-size:clamp(48px,4.4vw,84px);line-height:1.06;letter-spacing:-.04em}
 .raw sup{font-size:2.1cqw;vertical-align:top;line-height:1.7;margin-left:.34em;font-weight:500}
 .raw:after{background:linear-gradient(90deg,#03110ea8,transparent 62%)}
 .aurel h3{font:400 9.2cqw/1 var(--serif);letter-spacing:.055em;color:#fff3db}
-.terra{background:#f4f1e9}
-.terra h3{color:#102a2a;font-size:7.15cqw;letter-spacing:-.065em;font-weight:650}
-.terra img{left:auto;right:7%;top:7%;width:32%;height:86%;object-fit:contain;mix-blend-mode:multiply}
+.terra{background:linear-gradient(90deg,#031a12ef,#102f22bb 49%,#0c392164),url('../terranova/assets/photos/mist.webp') center/cover}
+.terra h3{color:white;font-size:7.15cqw;letter-spacing:-.065em;font-weight:650}
+.terra .seed{position:absolute;isolation:isolate;z-index:-2;width:38%;right:6%;aspect-ratio:1;border-radius:50%;background:radial-gradient(white 29%,#cee5bf 88%);box-shadow:0 0 0 .7cqw #ffffff24,0 0 0 .8cqw #ffffff66}
+.terra .seed:before{content:'';position:absolute;inset:-8%;border-radius:50%;border:1px dashed #ffffff80}
+.terra img{inset:7% 21%;width:58%;height:86%;object-fit:contain;mix-blend-mode:multiply}
 .lost:after{background:linear-gradient(90deg,#05090bd9 1%,#05090b50 62%,transparent)}
 .lost h3{font-family:Impact,'Arial Narrow',Onest,sans-serif;font-weight:900;letter-spacing:-.045em;font-size:9cqw;transform:scaleX(.72);transform-origin:left;color:#fff2d9}
 .go{position:absolute;top:6%;right:3.5%;width:clamp(36px,7.4cqw,56px);aspect-ratio:1;border-radius:50%;border:1px solid #fffa;display:grid;place-items:center;background:#00121245;color:#fff}
