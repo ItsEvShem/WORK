@@ -10,14 +10,14 @@ const dishes=[
  ['Паппарделле с рагу','Широкая паста, томлёная говядина, томаты и пармезан','310 г',96,2],
  ['Тирамису','Савоярди, крем из маскарпоне, эспрессо и какао','150 г',48,4],
  ['Сорбет в лимоне','Лимонный сок, цедра, сахар и листочек мяты','130 г',39,4],
- ['Лимонад Limone','Свежий лимон, мята, сироп и газированная вода со льдом','400 мл',29,4],
+ ['Лимонад Cedravella','Свежий лимон, мята, сироп и газированная вода со льдом','400 мл',29,4],
  ['Спагетти аль лимоне','Свежая паста, цедра лимона, пармезан, сливочное масло и базилик','280 г',75,2]
 ].map(([name,desc,size,price,group],id)=>({name,desc,size,price,group,id}));
 const order=[9,0,3,6,1,2,4,5,7,8], filters=['Выбор шефа','Закуски','Паста','Пицца','Десерты и напитки','Все блюда'];
 const panel=$('#panel'),content=$('#content'),cash=n=>(n*1000).toLocaleString('ru-RU')+' сум';
 let tab=0,view='',slide=0,cart=Array(10).fill(0);
 try{
- const saved=JSON.parse(localStorage.getItem('limone:menu'));
+ const saved=JSON.parse(localStorage.getItem('cedravella:menu') ?? localStorage.getItem('limone:menu'));
  if(Array.isArray(saved)&&saved.length===10&&saved.every(x=>Number.isInteger(x)&&x>=0&&x<=20))cart=saved;
 }catch{}
 const total=()=>cart.reduce((v,q,i)=>v+q*dishes[i].price,0);
@@ -69,7 +69,7 @@ function list(keep=false){
 }
 function change(id,q){
  cart[id]=Math.min(20,Math.max(0,cart[id]+q));
- try{localStorage.setItem('limone:menu',JSON.stringify(cart))}catch{}
+ try{localStorage.setItem('cedravella:menu',JSON.stringify(cart))}catch{}
  $$(`[data-count="${id}"]`).forEach(el=>el.outerHTML=stepper(id));
  showCount();
  if(panel.open&&view==='list')list(true);
@@ -105,7 +105,7 @@ function plan(keep=false){
  if(!times.includes(b.time)||!canSit(b.time))b.time=times.find(t=>canSit(t)&&shortTime(t)==='19:00')||times.find(canSit);
  if(b.seat>=0&&!available(b.time,b.seat))b.seat=-1;
  const options=(field,values,label,ok=()=>true)=>values.map(v=>`<button data-field="${field}" data-value="${v}" class="choice" aria-pressed="${v===b[field]}" ${ok(v)?'':'disabled'}>${label(v)}</button>`).join('');
- show('plan',`<div class="eye">Limone · Ташкент</div>${title('Выбрать <em>столик</em>')}
+ show('plan',`<div class="eye">Cedravella · Ташкент</div>${title('Выбрать <em>столик</em>')}
  <small>Демобронирование. Время местное, столик на два часа.</small>
  <label class="field">Гостей</label><div class="options" role="group" aria-label="Количество гостей">${options('guests',[1,2,3,4,5,6],String)}</div>
  <span class="field">Дата · ${dateLabel(b.day)}</span><div class="options" id="days" role="group" aria-label="Дата">${options('day',days,v=>`<small>${format(new Date(v),{weekday:'short'})}</small>${format(new Date(v),{day:'numeric'})}`,d=>slots(d).some(canSit))}</div>
@@ -119,7 +119,7 @@ function plan(keep=false){
 function summary(){
  const b=booking;
  if(b.seat<0||!available(b.time,b.seat)){b.seat=-1;plan();return}
- show('summary',`<div class="eye">Trattoria Limone</div>${title('План <em>ужина</em>')}<p class="sub">Это демонстрация. Столик не забронирован, заявка не отправлена.</p>
+ show('summary',`<div class="eye">Trattoria Cedravella</div>${title('План <em>ужина</em>')}<p class="sub">Это демонстрация. Столик не забронирован, заявка не отправлена.</p>
  <div class="summary"><strong>${dateLabel(b.day)} · ${shortTime(b.time)} – ${shortTime(b.time+72e5)}</strong>Ташкент · Гостей — ${b.guests}<br>Стол № ${b.seat+1} · ${tables[b.seat][0]}</div>
  ${total()?rows(false):''}${btn('list',total()?'Изменить блюда':'Добавить блюда','link')}
  ${btn('print','Печать / сохранить в PDF')}${btn('book','Изменить столик','btn outline')}`);

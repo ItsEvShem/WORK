@@ -37,7 +37,7 @@ function taste(i){
  $$('.swatches button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)));
  const main=$('.can img');
  main.src=`can${index}.webp`;
- main.alt=`${f.alt} банка RIFT ${f.name} с каплями воды`;
+ main.alt=`${f.alt} банка VYZRO ${f.name} с каплями воды`;
  $$('.fruit img').forEach((im,k)=>im.src=`fruit${f.fruit[k]}.webp`);
  $$('h1 span').forEach((el,k)=>el.textContent=f.name.split(' ')[k]);
  $('.note').innerHTML=f.copy;
@@ -72,7 +72,7 @@ function spin(i){
  rotate.dataset.taste=i;rotate.showModal();
  spinCan(i,f.name,$(`.swatches [data-choose="${i}"] img`),stopped);
 }
-const key='rift:mix:v1';
+const key='vyzro:mix:v1';
 const sum=()=>counts.reduce((a,b)=>a+b,0);
 const price=()=>limit===6?18000:15000;
 const money=n=>n.toLocaleString('ru-RU')+' сум';
@@ -81,7 +81,7 @@ function valid(items){
  return Array.isArray(items)&&items.length===4&&[6,12].includes(items[0])&&items.every(x=>Number.isInteger(x)&&x>=0)&&items[1]+items[2]+items[3]<=items[0];
 }
 function restore(){
- let saved;try{saved=JSON.parse(localStorage.getItem(key))}catch{}
+ let saved;try{saved=JSON.parse(localStorage.getItem(key) ?? localStorage.getItem('rift:mix:v1'))}catch{}
  const shared=new URLSearchParams(location.search).get('mix');
  const parts=shared&&/^(6|12)-\d{1,2}-\d{1,2}-\d{1,2}$/.test(shared)?shared.split('-').map(Number):null;
  const selection=valid(parts)?parts:saved;

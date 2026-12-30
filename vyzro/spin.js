@@ -3,8 +3,8 @@
 // Unroll the front from the photographed mock-up and build a continuous back print.
 function spinCan(index,name,image,reduced){
  const viewer=document.querySelector('#rotate'),canvas=viewer.querySelector('canvas'),ctx=canvas.getContext('2d');
- const full=Math.PI*2,w=1168,mid=[240,242,240][index],radius=185;
- let degree=0,drag=null,frame=0;
+ const full=Math.PI*2,w=1188,mid=240,radius=189;
+ let degree=0,target=0,drag=null,frame=0;
  const atlas=document.createElement('canvas');
  atlas.width=w;atlas.height=1024;
  const g=atlas.getContext('2d');
@@ -34,7 +34,7 @@ function spinCan(index,name,image,reduced){
   g.save();
   g.beginPath();g.rect(t,0,t,1024);g.clip();g.translate(t*1.5,0);
   g.fillStyle='#fff7df';g.textAlign='center';
-  g.font='900 italic 151px Onest, sans-serif';g.fillText('RIFT',0,310);
+  g.font='900 italic 118px Onest, sans-serif';g.fillText('VYZRO',0,310,460);
   g.font='800 32px Onest, sans-serif';g.fillText('E N E R G Y',0,370);
   g.fillRect(-168,420,336,3);
   g.font='850 italic 56px Onest, sans-serif';g.fillText(name.toUpperCase(),0,522,416);
@@ -42,7 +42,7 @@ function spinCan(index,name,image,reduced){
   g.fillRect(-168,657,336,3);
   g.font='650 23px Onest, sans-serif';g.fillText('EVSHEM  /  CONCEPT',0,710);
   // Companion bands follow the rising lines on the front of the can.
-  for(const [y1,y2,thick] of [[776,837,34],[890,890,19]]){
+  for(const [y1,y2,thick] of [[776,837,34],[808,890,19]]){
    g.beginPath();g.moveTo(-t/2,y1);g.lineTo(t/2,y2);g.lineTo(t/2,y2+thick);g.lineTo(-t/2,y1+thick);g.fill();
   }
   g.restore();
@@ -74,30 +74,33 @@ function spinCan(index,name,image,reduced){
   ctx.globalAlpha=Math.min(1,Math.min(d,360-d)/30);ctx.fillStyle=shine;ctx.fillRect(mid-radius,49,2*radius,920);
   ctx.restore();
  }
- function turn(by){
+ function turn(by,front=false){
   cancelAnimationFrame(frame);
   const from=degree,start=performance.now();
-  if(reduced)return render(from+by);
+  // Preserve every click if the next one comes before the animation ends.
+  target=front ? Math.round(from/360)*360 : target+by;
+  const distance=target-from;
+  if(reduced||distance===0)return render(target);
   function animate(t){
    const p=Math.min(1,(t-start)/370);
-   render(from+by*(1-(1-p)**3));
+   render(from+distance*(1-(1-p)**3));
    if(p<1)frame=requestAnimationFrame(animate);
   }
   frame=requestAnimationFrame(animate);
  }
  function setup(){
   if(!viewer.open)return;
-  prepare();render(0);
+  prepare();target=0;render(0);
   canvas.onpointerdown=e=>{
    if(!e.isPrimary)return;
-   cancelAnimationFrame(frame);drag={x:e.clientX,deg:degree};canvas.setPointerCapture(e.pointerId);
+   cancelAnimationFrame(frame);target=degree;drag={x:e.clientX,deg:degree};canvas.setPointerCapture(e.pointerId);
   };
   canvas.onpointermove=e=>{
-   if(drag)render(drag.deg+(drag.x-e.clientX)*250/canvas.clientWidth);
+   if(drag){target=drag.deg+(drag.x-e.clientX)*250/canvas.clientWidth;render(target)}
   };
   canvas.onlostpointercapture=()=>{drag=null};
   for(const b of viewer.querySelectorAll('[data-turn]'))b.onclick=()=>turn(+b.dataset.turn);
-  viewer.querySelector('#return-front').onclick=()=>turn(-(((degree%360)+540)%360-180));
+  viewer.querySelector('#return-front').onclick=()=>turn(0,true);
   viewer.onkeydown=e=>{
    if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowLeft'?-45:45)}
   };
